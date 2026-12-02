@@ -1,0 +1,148 @@
+[
+  {
+    "id": "Q01",
+    "topic": "RNA-seq",
+    "question": "What are common best practices for RNA-seq data analysis?",
+    "expected_terms": [
+      "quality",
+      "normalization",
+      "differential",
+      "RNA-seq"
+    ],
+    "source_hints": [
+      "survey of best practices",
+      "RNA_seq"
+    ]
+  },
+  {
+    "id": "Q02",
+    "topic": "DESeq2",
+    "question": "How does DESeq2 estimate dispersion and fold changes?",
+    "expected_terms": [
+      "dispersion",
+      "negative binomial",
+      "shrinkage",
+      "fold change"
+    ],
+    "source_hints": [
+      "DESeq2",
+      "Moderated estimation"
+    ]
+  },
+  {
+    "id": "Q03",
+    "topic": "Genome alignment",
+    "question": "What is STAR used for when processing RNA-seq reads?",
+    "expected_terms": [
+      "alignment",
+      "splice",
+      "RNA-seq",
+      "reads"
+    ],
+    "source_hints": [
+      "STAR manual",
+      "Mapping RNA-seq Reads with STAR"
+    ]
+  },
+  {
+    "id": "Q04",
+    "topic": "Variant calling",
+    "question": "What are important stages in a whole-exome sequencing variant-calling workflow?",
+    "expected_terms": [
+      "quality",
+      "alignment",
+      "variant",
+      "filter"
+    ],
+    "source_hints": [
+      "variant calling",
+      "whole exome sequencing"
+    ]
+  },
+  {
+    "id": "Q05",
+    "topic": "Single-cell",
+    "question": "What are key considerations in current best-practice single-cell RNA-seq analysis?",
+    "expected_terms": [
+      "quality control",
+      "normalization",
+      "integration",
+      "clustering"
+    ],
+    "source_hints": [
+      "Current best practices in single cell"
+    ]
+  },
+  {
+    "id": "Q06",
+    "topic": "Spatial transcriptomics",
+    "question": "What analytical approaches are used for spatial transcriptomics data?",
+    "expected_terms": [
+      "spatial",
+      "clustering",
+      "gene expression",
+      "tissue"
+    ],
+    "source_hints": [
+      "spatial transcriptomics"
+    ]
+  },
+  {
+    "id": "Q07",
+    "topic": "Multi-omics",
+    "question": "What are major strategies for integrating multi-omics datasets?",
+    "expected_terms": [
+      "integration",
+      "multi-omics",
+      "statistical",
+      "machine learning"
+    ],
+    "source_hints": [
+      "multi-omics data integration"
+    ]
+  },
+  {
+    "id": "Q08",
+    "topic": "Epigenetics",
+    "question": "What are important considerations in bisulfite sequencing data analysis?",
+    "expected_terms": [
+      "methylation",
+      "Bismark",
+      "bisulfite",
+      "quality"
+    ],
+    "source_hints": [
+      "Bismark",
+      "bisulfite sequencing"
+    ]
+  },
+  {
+    "id": "Q09",
+    "topic": "Metagenomics",
+    "question": "What are common approaches and tools used in metagenomic analysis?",
+    "expected_terms": [
+      "metagenomic",
+      "classification",
+      "assembly",
+      "microbiome"
+    ],
+    "source_hints": [
+      "metagenomics",
+      "Kraken 2"
+    ]
+  },
+  {
+    "id": "Q10",
+    "topic": "Pathway enrichment",
+    "question": "What should researchers consider when performing pathway enrichment analysis?",
+    "expected_terms": [
+      "enrichment",
+      "background",
+      "pathway",
+      "multiple testing"
+    ],
+    "source_hints": [
+      "pathway enrichment analysis"
+    ]
+  }
+]
