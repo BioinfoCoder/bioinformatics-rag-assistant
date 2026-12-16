@@ -7,7 +7,7 @@ import re
 
 _CITATION_RE = re.compile(r"\[(S\d+)\]")
 _SENTENCE_SPLIT_RE = re.compile(
-    r"(?<=(?:\[[Ss]\d+\]|[.!?]))\s+(?=[A-Z0-9*])"
+    r"(?<=[.!?])\s+(?=[A-Z0-9*])|(?<=\])\s+(?=[A-Z0-9*])"
 )
 
 
