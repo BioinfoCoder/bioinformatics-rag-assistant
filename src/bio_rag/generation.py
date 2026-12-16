@@ -1,8 +1,8 @@
 
-import re
 import ollama
 
 from .config import settings
+from .citations import validate_citation_coverage
 
 
 # ============================================================
@@ -292,32 +292,23 @@ Provide a clear and concise scientific explanation.
                 "refused": True
             }
 
-        # Extract all citation labels in the answer.
-        used_labels = set(
-            re.findall(
-                r"\[(S\d+)\]",
-                answer
-            )
-        )
+        # Validate every sentence, not merely the presence of one citation.
+        # This checks citation coverage and label integrity, not semantic entailment.
+        valid_labels = {source["label"] for source in sources}
+        citation_check = validate_citation_coverage(answer, valid_labels)
 
-        # Identify labels actually supplied to the LLM.
-        valid_labels = {
-            source["label"]
-            for source in sources
-        }
-
-        # Reject answers without citations or with
-        # citations that were not provided in the context.
-        if (
-            not used_labels
-            or not used_labels.issubset(valid_labels)
-        ):
-
+        if not citation_check["valid"]:
             return {
                 "answer": REFUSAL,
                 "sources": [],
-                "refused": True
+                "refused": True,
+                "citation_validation": {
+                    "unknown_labels": sorted(citation_check["unknown_labels"]),
+                    "uncited_segments": citation_check["uncited_segments"],
+                },
             }
+
+        used_labels = citation_check["used_labels"]
 
         # ----------------------------------------------------
         # STEP 7: Return only the cited sources
