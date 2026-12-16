@@ -5,7 +5,7 @@ import fitz
 
 
 def extract_pdf_pages(pdf_path: Path) -> list[dict]:
-    """Extract text one page at a time to preserve citation provenance."""
+    """Extract text page-by-page without retaining local filesystem paths."""
     pages = []
     try:
         with fitz.open(pdf_path) as doc:
@@ -15,7 +15,6 @@ def extract_pdf_pages(pdf_path: Path) -> list[dict]:
                     pages.append({
                         "text": text,
                         "source": pdf_path.name,
-                        "source_path": str(pdf_path),
                         "page": page_number,
                     })
     except Exception as exc:
@@ -26,9 +25,9 @@ def extract_pdf_pages(pdf_path: Path) -> list[dict]:
 def chunk_page(page: dict, chunk_size: int = 180, overlap: int = 30) -> list[dict]:
     """Create overlapping word chunks while preserving source and page metadata.
 
-    Chunk sizes are in words (not tokens). The 180-word default is deliberately
-    much smaller than the previous 1,100-word setting so that the compact
-    all-MiniLM-L6-v2 embedding model can represent most or all of each chunk.
+    Chunk sizes are measured in words. Short final chunks are retained so text
+    near page boundaries is not silently discarded. Local filesystem paths are
+    deliberately excluded from persisted vector metadata.
     """
     words = page["text"].split()
     if not words:
@@ -40,7 +39,7 @@ def chunk_page(page: dict, chunk_size: int = 180, overlap: int = 30) -> list[dic
     step = chunk_size - overlap
     for start in range(0, len(words), step):
         text = " ".join(words[start:start + chunk_size]).strip()
-        if len(text) >= 80:
+        if text:
             chunk_id = hashlib.sha1(
                 f'{page["source"]}|{page["page"]}|{start}|{text}'.encode("utf-8")
             ).hexdigest()
@@ -49,7 +48,6 @@ def chunk_page(page: dict, chunk_size: int = 180, overlap: int = 30) -> list[dic
                 "text": text,
                 "metadata": {
                     "source": page["source"],
-                    "source_path": page["source_path"],
                     "page": int(page["page"]),
                     "chunk_start_word": start,
                     "chunk_word_count": len(text.split()),
@@ -70,7 +68,7 @@ def build_chunks(pdf_dir: Path, chunk_size: int, overlap: int) -> list[dict]:
 
 
 def iter_chunks(pdf_dir, chunk_size, overlap):
-    """Yield chunks one page at a time and preserve manifest source names."""
+    """Yield chunks page-by-page and preserve original manifest source names."""
     pdf_dir = Path(pdf_dir)
     manifest_path = pdf_dir / "_source_manifest.json"
     manifest = {}
