@@ -14,3 +14,12 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+# Keep pytest focused on isolated automated unit tests.
+# scripts/test_rag.py is a manual end-to-end smoke test that requires
+# the full application dependencies, an indexed ChromaDB collection,
+# and a running Ollama model. It must not be imported during unit-test
+# collection in the lightweight CI job.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
